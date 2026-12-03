@@ -1,0 +1,11 @@
+# Optional dependencies for gesture model training (HaGRID classifier)
+# Install with:
+#   ./.venv/bin/python -m pip install -r requirements-train.txt
+
+pillow>=10.0
+
+torch>=2.2
+torchvision>=0.17
+
+# Nice-to-haves (optional). Uncomment if you want:
+# tqdm>=4.66

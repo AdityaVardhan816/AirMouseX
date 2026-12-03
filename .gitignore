@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local datasets / training artifacts
+/data/
+/models/
+
+# OS
+.DS_Store

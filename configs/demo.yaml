@@ -1,0 +1,71 @@
+# Demo config to see models in action.
+# 1) Put a MediaPipe HandLandmarker `.task` model at `models/hand_landmarker.task`
+#    (or change detection.model_path below).
+# 2) Ensure the landmark gesture model exists at `models/hagrid_landmark_softmax_trainval.npz`.
+
+camera:
+  index: 0
+  width: 1280
+  height: 720
+  target_fps: 60
+  buffer_size: 1
+  flip_horizontal: true
+
+ui:
+  window_name: "AirMouse-X"
+  show_fps: true
+  show_dashboard: true
+
+detection:
+  enabled: true
+  backend: "mediapipe"
+  model_path: "models/hand_landmarker.task"
+  max_num_hands: 2
+  min_detection_confidence: 0.6
+  min_tracking_confidence: 0.7
+  roi_padding_px: 20
+  roi_min_size_px: 40
+
+descriptors:
+  enabled: true
+  method: "orb"
+  max_features: 300
+  fast_threshold: 20
+
+tracking:
+  enabled: true
+  method: "optical_flow"
+  lk_win_size: 21
+  lk_max_level: 3
+  lk_criteria_iters: 20
+  lk_criteria_eps: 0.03
+  min_tracked_points: 25
+  max_points: 300
+
+control:
+  virtual_cursor:
+    enabled: true
+    sensitivity: 1.0
+    invert_y: false
+    smoothing_alpha: 0.0
+
+gestures:
+  enabled: true
+  overlay: true
+  flip_handedness: true
+  classifier:
+    enabled: true
+    model_path: "models/hagrid_landmark_softmax_trainval.npz"
+    min_confidence: 0.6
+  pinch:
+    on_threshold: 0.16
+    off_threshold: 0.22
+    min_hold_s: 0.08
+    double_click_window_s: 0.5
+
+smoothing:
+  motion:
+    enabled: true
+    deadzone_px: 1.0
+    max_step_px: 10.0
+    ema_alpha: 0.35

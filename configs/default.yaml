@@ -1,0 +1,127 @@
+camera:
+  index: 0
+  width: 1280
+  height: 720
+  target_fps: 60
+  buffer_size: 1
+  flip_horizontal: true
+
+ui:
+  window_name: "AirMouse-X"
+  show_fps: true
+  show_dashboard: true
+
+detection:
+  enabled: false
+  backend: "mediapipe"
+  model_path: ""
+  max_num_hands: 1
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  roi_padding_px: 20
+  roi_min_size_px: 40
+
+descriptors:
+  enabled: false
+  method: "orb"
+  max_features: 300
+  fast_threshold: 20
+
+tracking:
+  enabled: false
+  method: "optical_flow"
+  lk_win_size: 21
+  lk_max_level: 3
+  lk_criteria_iters: 20
+  lk_criteria_eps: 0.03
+  min_tracked_points: 15
+  max_points: 300
+
+control:
+  virtual_cursor:
+    enabled: false
+    sensitivity: 1.0
+    invert_y: false
+    smoothing_alpha: 0.0
+  os_cursor:
+    enabled: false
+    sensitivity: 1.0
+    invert_y: false
+    acceleration:
+      enabled: true
+      strength: 1.0
+      ref_px: 3.0
+
+interactions:
+  clutch:
+    enabled: false
+    gestures: ["mute"]
+  scroll:
+    enabled: false
+    gestures: ["two"]
+    sensitivity: 25.0
+    invert: false
+    allow_click_while_scrolling: false
+  workspace_swipe:
+    enabled: false
+    gestures: ["palm"]
+    velocity_threshold_px_s: 1200.0
+    cooldown_s: 0.9
+    modifiers: ["ctrl"]
+  zoom:
+    enabled: false
+    gestures: ["palm"]
+    step_px: 35.0
+    cooldown_s: 0.08
+    modifiers: ["cmd"]
+    zoom_in_key: "="
+    zoom_out_key: "-"
+  dwell_click:
+    enabled: false
+    dwell_s: 1.2
+    speed_threshold_px_s: 70.0
+    cooldown_s: 1.0
+  media:
+    enabled: false
+    cooldown_s: 0.6
+    play_pause_gesture: "fist"
+    volume_up_gesture: "like"
+    volume_down_gesture: "dislike"
+    mute_gesture: "ok"
+
+feedback:
+  hud:
+    enabled: false
+    size_px: 28
+    alpha: 0.65
+    offset_x: 18
+    offset_y: 18
+    show_dwell: true
+  audio:
+    enabled: false
+    click_sound: "/System/Library/Sounds/Pop.aiff"
+    double_click_sound: "/System/Library/Sounds/Glass.aiff"
+    swipe_sound: "/System/Library/Sounds/Tink.aiff"
+    zoom_sound: "/System/Library/Sounds/Purr.aiff"
+    media_sound: "/System/Library/Sounds/Pop.aiff"
+
+gestures:
+  enabled: false
+  overlay: true
+  flip_handedness: false
+  classifier:
+    enabled: false
+    model_path: ""
+    min_confidence: 0.5
+  pinch:
+    on_threshold: 0.18
+    off_threshold: 0.25
+    min_hold_s: 0.05
+    double_click_window_s: 0.35
+
+smoothing:
+  motion:
+    enabled: false
+    deadzone_px: 0.0
+    max_step_px: 0.0
+    ema_alpha: 0.0

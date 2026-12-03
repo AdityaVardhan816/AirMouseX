@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: airmouse-x
+Version: 0.0.1
+Summary: AirMouse-X — real-time hand gesture air mouse (CPU-efficient CV pipeline)
+Requires-Python: >=3.10
